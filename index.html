@@ -1,5 +1,253 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090b"><title>مانجا بو ريشة</title><style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');*{box-sizing:border-box}body{margin:0;background:#09090b;color:#f5f5f5;font-family:Cairo,Arial;padding-bottom:75px}button,input{font:inherit;color:inherit}button{border:0;cursor:pointer}.top{position:sticky;top:0;background:#111116;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;z-index:5;border-bottom:1px solid #292930}.logo{font-size:20px;font-weight:900}.logo em,h1 em{color:#ed1748;font-style:normal}.hero{margin:12px;border-radius:18px;height:340px;padding:22px;display:flex;align-items:end;background:linear-gradient(0deg,#09090b,#09090b20),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85') center/cover}.hero h1{font-size:35px;line-height:1.2}.hero p,.sub{font-size:12px;color:#bbb}.btn{background:linear-gradient(130deg,#f32c55,#a80c31);padding:11px 16px;border-radius:10px;font-weight:700}.btn2{background:#222228;padding:11px;border-radius:10px}.section,.page{padding:15px}.head{display:flex;justify-content:space-between;align-items:center}.head h2{font-size:17px}.head button{background:none;color:#f56}.cards{display:flex;gap:12px;overflow-x:auto}.card{width:135px;min-width:135px;cursor:pointer}.card img{width:100%;height:180px;object-fit:cover;border-radius:12px}.card b,.card small{display:block}.card b{font-size:12px;margin-top:5px}.card small{font-size:10px;color:#999}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid .card{width:100%;min-width:0}.grid .card img{height:auto;aspect-ratio:3/4}.search{background:#1a1a20;padding:12px;border-radius:12px;margin:12px 0;display:flex}.search input{background:none;border:0;outline:0;width:100%}.filters{display:flex;gap:7px;margin:12px 0}.filters button{background:#222;padding:8px 13px;border-radius:8px}.filters .sel{color:#ff5c7d;border:1px solid #e11d48}.nav{position:fixed;bottom:0;left:0;right:0;background:#111116;border-top:1px solid #292930;display:flex;justify-content:space-around;padding:10px;z-index:5}.nav button{background:none;color:#aaa;font-size:11px}.nav button.active{color:#ff476a}.nav span{display:block;font-size:20px}.cover{height:300px;padding:20px;display:flex;align-items:end;background:linear-gradient(0deg,#09090b,#0002),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80') center/cover}.desc{padding:16px;line-height:2;color:#ccc;font-size:13px}.list button{width:100%;display:flex;align-items:center;gap:12px;background:#19191e;padding:12px;border-radius:10px;margin:8px 0;text-align:right}.list img{width:55px;height:50px;object-fit:cover;border-radius:8px}.list small{display:block;color:#999}.reader{text-align:center;padding:18px}.sample{height:400px;background:linear-gradient(135deg,#24242a,#111);border:1px solid #333;display:grid;place-items:center;margin:18px 0;color:#aaa}.profile{text-align:center;padding:40px 10px}.avatar{margin:auto;background:#e11d48;border-radius:50%;width:65px;height:65px;display:grid;place-items:center;font-size:25px}.empty{text-align:center;color:#999;padding:40px}.footer{text-align:center;color:#666;font-size:10px;padding:15px}
-</style></head><body><header class="top"><button onclick="show('explore')">⌕</button><div class="logo">مانجا بو <em>ريشة ✦</em></div><button onclick="show('profile')">م</button></header><div id="app"></div><nav class="nav"><button onclick="show('home')" id="home"><span>⌂</span>الرئيسية</button><button onclick="show('explore')" id="explore"><span>⌕</span>استكشاف</button><button onclick="show('favorites')" id="favorites"><span>♡</span>المفضلة</button><button onclick="show('profile')" id="profile"><span>♙</span>حسابي</button></nav><script>
-const data=[{id:1,t:'هجوم العمالقة',en:'Attack on Titan',type:'أنمي',img:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80',d:'ملحمة عن الحرية والأسرار خلف أسوار تحمي البشر من العمالقة.'},{id:2,t:'جوجوتسو كايسن',en:'Jujutsu Kaisen',type:'أنمي',img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80',d:'طالب يدخل عالم اللعنات ويواجه قوى خارقة غامضة.'},{id:3,t:'ون بيس',en:'One Piece',type:'أنمي',img:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=80',d:'رحلة بحرية مليئة بالمغامرات والأحلام والكنوز.'},{id:4,t:'قاتل الشياطين',en:'Demon Slayer',type:'أنمي',img:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=80',d:'رحلة تانجيرو لإنقاذ أخته ومواجهة الشياطين.'},{id:5,t:'مانجا أصدقائنا الأصلية',en:'Our Original Manga',type:'مانجا أصلية',img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80',d:'مكان لعرض مشروع المانجا الخاص بكم وقصته وشخصياته.'}];let current=data[0],favs=JSON.parse(localStorage.getItem('mfFavs')||'[]'),q='';function card(x){return `<div class="card" onclick="detail(${x.id})"><img src="${x.img}"><b>${x.t}</b><small>${x.en} · ⭐ 8.8</small></div>`}function sec(t,arr){return `<section class="section"><div class="head"><h2>${t}</h2><button onclick="show('explore')">عرض الكل ←</button></div><div class="cards">${arr.map(card).join('')}</div></section>`}function show(p){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.getElementById(p)?.classList.add('active');let a=document.getElementById('app');if(p==='home')a.innerHTML=`<div class="hero"><div><small>اختيار المحرر ✦</small><h1>عالم الأنمي<br><em>بين يديك</em></h1><p>اكتشف حكايات وأبطالًا لا يُنسون</p><button class="btn" onclick="detail(1)">اكتشف الأعمال ▶</button> <button class="btn2" onclick="show('explore')">استكشف</button></div></div><section class="section"><h2>مرحبًا بك في مانجا بو ريشة</h2><p class="sub">منصة ترويجية لأعمال الأنمي والمانجا ومشاريعنا الأصلية</p></section>${sec('الأكثر شعبية',data.slice(0,4))}${sec('مشاريعنا الأصلية',data.slice(4))}${sec('اكتشف المزيد',data.slice(1))}`;if(p==='explore')a.innerHTML=`<div class="page"><h1>استكشف <em>العالم</em></h1><div class="search">⌕ <input id="q" placeholder="ابحث عن أنمي أو مانجا..." oninput="results(this.value)"></div><div class="filters"><button onclick="results('')">الكل</button><button onclick="results('أنمي')">أنمي</button><button onclick="results('مانجا')">مانجا</button></div><div id="results" class="grid">${data.map(card).join('')}</div></div>`;if(p==='favorites')a.innerHTML=`<div class="page"><h1>المفضلة ♡</h1>${favs.length?'<div class="grid">'+data.filter(x=>favs.includes(x.id)).map(card).join('')+'</div>':'<div class="empty">لم تضف أعمالًا بعد. استكشف وأضف المفضلة!</div>'}</div>`;if(p==='profile')a.innerHTML=`<div class="profile"><div class="avatar">م</div><h2>أهلًا بك في <em>مانجا بو ريشة</em></h2><p class="sub">ملف مستخدم تجريبي</p><button class="btn" onclick="alert('تسجيل الحساب والمزامنة سيضافان عند ربط قاعدة البيانات')">إنشاء حساب</button><p class="sub">موقع ترويجي لمشاريع المبدعين والأصدقاء</p></div>`}function detail(id){current=data.find(x=>x.id===id);document.getElementById('app').innerHTML=`<div class="cover" style="background-image:linear-gradient(0deg,#09090b,#0002),url('${current.img}')"><div><small>${current.type}</small><h1>${current.t}</h1><small>${current.en} · ⭐ 8.8</small></div></div><div class="desc">${current.d}<p>هذه صفحة تجريبية، أضيفوا وصف المشروع والشخصيات والأعمال الأصلية.</p><button class="btn" onclick="show('reader')">▶ مشاهدة / قراءة</button> <button class="btn2" onclick="toggleFav(${current.id})">${favs.includes(current.id)?'♥ بالمفضلة':'♡ أضف للمفضلة'}</button><h3>الحلقات والفصول</h3><div class="list">${[1,2,3,4].map(n=>`<button onclick="show('reader')"><img src="${current.img}"><div><b>الحلقة / الفصل ${n}</b><small>محتوى تجريبي</small></div>←</button>`).join('')}</div></div>${sec('أعمال أخرى',data.filter(x=>x.id!==id))}`;window.scrollTo(0,0)}function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];localStorage.setItem('mfFavs',JSON.stringify(favs));show('favorites')}function results(v){let r=document.getElementById('results');if(r)r.innerHTML=data.filter(x=>(x.t+x.en+x.type).toLowerCase().includes(v.toLowerCase())).map(card).join('')}function reader(){document.getElementById('app').innerHTML=`<div class="reader"><button class="btn2" onclick="detail(${current.id})">← رجوع</button><h2>${current.t} — قارئ تجريبي</h2><p class="sub">أضف صفحاتكم الأصلية هنا لعرضها</p><div class="sample"><div><h2>مانجا بو ريشة</h2><p>منطقة عرض الصفحة</p></div></div><button class="btn2">السابق</button> صفحة 1 <button class="btn2">التالي</button></div>`}const oldShow=show;show=function(p){if(p==='reader'){reader();return}oldShow(p)};show('home');
-</script><div class="footer">Manga Feather · منصة للمشاريع الإبداعية الأصلية</div></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مانجا بو ريشة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b10;--bg2:#14141b;--card:#181820;--line:#262631;--red:#d91f2e;--red2:#ff4455;--tx:#f3f3f6;--mu:#8d8d9c;--gold:#ffb400}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 120%,#3a0a10 0,var(--bg) 60%);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;display:flex;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.app{width:100%;max-width:480px;height:100%;position:relative;overflow:hidden;background:var(--bg);box-shadow:0 0 60px #000}
+.view{position:absolute;inset:0;overflow-y:auto;display:none;padding-bottom:84px}
+.view.on{display:block}
+#splash{padding:0;display:none;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(11,11,16,.1),var(--bg) 70%),radial-gradient(circle at 30% 25%,#8b1019 0,#2a0a10 40%,#0b0b10 75%)}
+#splash.on{display:flex}
+.splash-art{position:absolute;top:8%;inset-inline:0;text-align:center;font-size:190px;font-weight:900;line-height:1;color:#ff2a3a;opacity:.18;filter:blur(1px)}
+.splash-in{position:relative;padding:0 28px 44px;text-align:center}
+.logo{font-weight:900;font-size:56px;line-height:1.05}
+.logo b{display:block;color:var(--red2)}
+.splash-in p{color:#cfcfd8;margin:14px 0 26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;background:linear-gradient(180deg,var(--red2),var(--red));font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(217,31,46,.35)}
+.btn.ghost{background:var(--card);box-shadow:none;border:1px solid var(--line);font-weight:600;font-size:15px}
+.skip{display:block;margin:16px auto 0;color:var(--mu)}
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 10px}
+header h1{font-weight:900;font-size:24px}
+header h1 span{color:var(--red2)}
+.ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);font-size:17px}
+.search{margin:6px 18px 16px;display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.search input{flex:1;background:none;border:0;color:var(--tx);font:inherit;padding:13px 0;outline:0}
+.search input::placeholder{color:var(--mu)}
+.hero{margin:0 18px;height:190px;border-radius:20px;position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--line)}
+.hero .cv,.cover .cv{position:absolute;inset:0}
+.hero .tx{position:absolute;inset:auto 0 0;padding:16px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
+.hero h2{font-size:26px;font-weight:900}
+.hero p{color:#d6d6de;font-size:14px}
+.hero .go{position:absolute;inset-inline-start:14px;bottom:14px;width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:12px}
+.dots{display:flex;justify-content:center;gap:6px;margin:12px 0 4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#444;transition:.2s}
+.dots i.on{background:var(--red2);width:18px;border-radius:4px}
+.sec{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 10px}
+.sec h3{font-size:18px;font-weight:800}
+.sec a{color:var(--red2);font-size:13px;cursor:pointer}
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 108px;cursor:pointer}
+.card .th{height:150px;border-radius:14px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.card b{display:block;font-size:14px;margin-top:7px}
+.card small{color:var(--mu);font-size:12px}
+.cv{display:grid;place-items:center;font-weight:900;color:rgba(255,255,255,.9)}
+.cv span{font-size:70px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.hero .cv span{font-size:130px;opacity:.35;transform:translateX(-30%)}
+.rate{position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);border-radius:8px;padding:1px 7px;font-size:12px}
+.rate:before{content:"★ ";color:var(--gold)}
+.list{padding:0 18px;display:flex;flex-direction:column;gap:10px}
+.li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer}
+.li .th{width:54px;height:54px;border-radius:10px;overflow:hidden;flex:none}
+.li .th .cv span{font-size:28px}
+.li div b{display:block}
+.li small{color:var(--mu)}
+.li .arr{margin-inline-start:auto;color:var(--mu)}
+.cover{height:300px;position:relative}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,16,.5),transparent 30%,var(--bg) 98%)}
+.cover .cv span{font-size:170px;opacity:.4}
+.top{position:absolute;z-index:2;inset-inline:14px;top:calc(14px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between}
+.top .ic{background:rgba(0,0,0,.55)}
+.dhead{padding:0 18px;margin-top:-64px;position:relative;z-index:2}
+.dhead h2{font-size:34px;font-weight:900}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{padding:4px 14px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:13px}
+.rt{color:var(--mu);font-size:14px}
+.rt b{color:var(--tx)}.rt i{color:var(--gold);font-style:normal}
+.desc{padding:12px 18px;color:#c9c9d3;line-height:1.9;font-size:15px}
+.acts{padding:0 18px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;margin:18px 18px 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:12px;color:var(--mu);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--red2);border-color:var(--red2)}
+.pane{display:none;padding:14px 18px}
+.pane.on{display:block}
+.info div{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.info div span:first-child{color:var(--mu)}
+.ch{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:10px;cursor:pointer}
+.ch .th{width:56px;height:56px;border-radius:10px;overflow:hidden;flex:none}
+.ch .th .cv span{font-size:26px}
+.ch b{display:block}.ch small{color:var(--mu)}
+.ch .arr{margin-inline-start:auto;color:var(--mu)}
+.tag{font-size:11px;padding:1px 9px;border-radius:6px;background:var(--red);margin-inline-start:6px}
+nav{position:absolute;bottom:0;inset-inline:0;display:flex;background:rgba(14,14,20,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mu)}
+nav button em{font-style:normal;font-size:20px}
+nav button.on{color:var(--red2)}
+.toast{position:absolute;bottom:92px;inset-inline:40px;background:var(--card);border:1px solid var(--red);border-radius:12px;padding:10px;text-align:center;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+.empty{color:var(--mu);text-align:center;padding:40px 18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<section class="view" id="splash">
+  <div class="splash-art">ريشة</div>
+  <div class="splash-in">
+    <div class="logo">مانجا<b>بو ريشة</b></div>
+    <p>عالم المانجا والأنمي بين يديك</p>
+    <button class="btn" onclick="go('home')">ابدأ الآن</button>
+    <button class="skip" onclick="go('home')">تخطي</button>
+  </div>
+</section>
+
+<section class="view" id="home">
+  <header>
+    <h1>مانجا <span>بو ريشة</span></h1>
+    <div style="display:flex;gap:8px"><button class="ic" aria-label="حسابي" onclick="go('me')">👤</button></div>
+  </header>
+  <label class="search"><span>🔍</span><input id="q" placeholder="ابحث عن مانجا أو أنمي..." oninput="doSearch(this.value)"></label>
+  <div id="homeMain">
+    <div class="hero" id="hero" onclick="openItem(heroIdx)"></div>
+    <div class="dots" id="dots"></div>
+    <div class="sec"><h3>🔥 الأكثر قراءة</h3><a onclick="go('lib')">عرض الكل</a></div>
+    <div class="row" id="popular"></div>
+    <div class="sec"><h3>أحدث الإصدارات</h3><a onclick="go('lib')">عرض الكل</a></div>
+    <div class="row" id="latest"></div>
+  </div>
+  <div id="results" class="list" style="display:none"></div>
+</section>
+
+<section class="view" id="lib">
+  <header><h1>تصنيفات</h1></header>
+  <div class="chips" style="padding:0 18px" id="cats"></div>
+  <div class="list" id="libList" style="margin-top:10px"></div>
+</section>
+
+<section class="view" id="fav">
+  <header><h1>قائمتي</h1></header>
+  <div class="list" id="favList"></div>
+</section>
+
+<section class="view" id="me">
+  <header><h1>المزيد</h1></header>
+  <div class="list">
+    <div class="li"><div><b>حسابي</b><small>سجّل دخولك لحفظ تقدّمك</small></div></div>
+    <div class="li"><div><b>عن الموقع</b><small>مانجا بو ريشة – عالم المانجا والأنمي</small></div></div>
+  </div>
+</section>
+
+<section class="view" id="detail" style="padding-bottom:30px">
+  <div class="cover" id="dcover"></div>
+  <div class="top">
+    <button class="ic" aria-label="رجوع" onclick="back()">›</button>
+    <button class="ic" aria-label="حفظ" id="favBtn" onclick="toggleFav()">🔖</button>
+  </div>
+  <div class="dhead">
+    <h2 id="dtitle"></h2>
+    <div class="chips" id="dchips"></div>
+    <div class="rt" id="drate"></div>
+  </div>
+  <p class="desc" id="ddesc"></p>
+  <div class="acts">
+    <button class="btn" id="readBtn" onclick="toast('جاري فتح الفصل الأول…')">📖 قراءة الآن</button>
+    <button class="btn ghost" id="addBtn" onclick="toggleFav()">＋ إضافة إلى قائمتي</button>
+  </div>
+  <div class="tabs">
+    <button class="on" data-t="chs">الفصول</button>
+    <button data-t="inf">تفاصيل</button>
+  </div>
+  <div class="pane on" id="chs"></div>
+  <div class="pane info" id="inf"></div>
+</section>
+
+<nav id="nav">
+  <button data-v="home" class="on"><em>🏠</em>الرئيسية</button>
+  <button data-v="lib"><em>▦</em>تصنيفات</button>
+  <button data-v="fav"><em>★</em>قائمتي</button>
+  <button data-v="me"><em>⋯</em>المزيد</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+var D=[
+ {t:"ون بيس",e:"One Piece",g:["مغامرات","أكشن","فانتازيا"],r:4.9,v:"12.4K",s:"مستمرة",n:1120,st:"Toei Animation",c:["#7a0f17","#e8a33a"],l:"و",tag:"رحلة لا تنتهي نحو الحلم",d:"يحلم لوفي بأن يصبح ملك القراصنة. يبدأ رحلته في عالم مليء بالمغامرات والأصدقاء والأعداء الأقوياء. انضم إليه في رحلته لاكتشاف كنز الأسطورة!"},
+ {t:"ناروتو",e:"Naruto",g:["أكشن","مغامرات","فنون قتالية"],r:4.8,v:"9.7K",s:"مكتمل",n:220,st:"Pierrot",c:["#1a2a6a","#ff9a1f"],l:"ن",tag:"رحلة النينجا الأسطورية",d:"قصة ناروتو أوزوماكي، الشاب الذي يحلم بأن يصبح هوكاجي القرية، في عالم مليء بالتحديات والمعارك والأصدقاء."},
+ {t:"سولو ليفلينج",e:"Solo Leveling",g:["أكشن","فانتازيا"],r:4.8,v:"15K",s:"مكتمل",n:200,st:"A-1 Pictures",c:["#2b1058","#7a2cff"],l:"س",tag:"الصياد الأضعف يصبح الأقوى",d:"تدور القصة حول سونغ جين وو، الصياد الأضعف بين الصيادين، في عالم مليء بالوحوش والمخاطر. مع كل مستوى جديد تتغير موازين القوة."},
+ {t:"قاتل الشياطين",e:"Demon Slayer",g:["أكشن","فانتازيا","دراما"],r:4.9,v:"11K",s:"مكتمل",n:205,st:"Ufotable",c:["#3a0a1c","#e0345a"],l:"ق",tag:"سيف ضد الظلام",d:"يتحول تانجيرو إلى صائد شياطين بعد أن فقد عائلته، ويسعى لإنقاذ أخته التي تحولت إلى شيطانة."},
+ {t:"هجوم العمالقة",e:"Attack on Titan",g:["أكشن","دراما"],r:4.9,v:"13K",s:"مكتمل",n:139,st:"MAPPA",c:["#3a2a12","#c0502a"],l:"ه",tag:"الحرية مقابل الجدران",d:"يعيش البشر خلف جدران ضخمة تحميهم من العمالقة، حتى يقرر إيرين أن يقاتل من أجل الحرية."}
+];
+var favs=[],stack=["home"],cur=0,heroIdx=0;
+var $=function(i){return document.getElementById(i)};
+function cover(x,big){return '<div class="cv" style="background:linear-gradient(145deg,'+x.c[0]+','+x.c[1]+')"><span>'+x.l+'</span></div>'}
+function card(x,i){return '<div class="card" onclick="openItem('+i+')"><div class="th">'+cover(x)+'<div class="rate">'+x.r+'</div></div><b>'+x.t+'</b><small>'+x.g.slice(0,2).join(" · ")+'</small></div>'}
+function li(x,i){return '<div class="li" onclick="openItem('+i+')"><div class="th">'+cover(x)+'</div><div><b>'+x.t+'</b><small>'+x.g.join(" · ")+' · ★ '+x.r+'</small></div><span class="arr">‹</span></div>'}
+function go(v){
+  document.querySelectorAll(".view").forEach(function(s){s.classList.remove("on")});
+  $(v).classList.add("on");$(v).scrollTop=0;
+  $("nav").style.display=(v==="splash"||v==="detail")?"none":"flex";
+  document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  if(v!=="detail"&&stack[stack.length-1]!==v)stack.push(v);
+  if(v==="fav")renderFav();
+}
+function back(){stack.pop();go(stack.pop()||"home")}
+function openItem(i){
+  cur=i;var x=D[i];stack.push("detail");
+  $("dcover").innerHTML=cover(x);
+  $("dtitle").textContent=x.t;
+  $("dchips").innerHTML=x.g.map(function(g){return '<span class="chip">'+g+'</span>'}).join("");
+  $("drate").innerHTML='<i>★</i> <b>'+x.r+'</b> (تقييم '+x.v+')';
+  $("ddesc").textContent=x.d;
+  $("readBtn").innerHTML=(x.s==="مكتمل"&&x.st==="Pierrot")?"▶ مشاهدة الآن":"📖 قراءة الآن";
+  $("inf").innerHTML=[["الحالة",x.s],["الفصول",x.n+(x.s==="مستمرة"?"+":"")],["الاستوديو",x.st],["التصنيف",x.g.join(" · ")]].map(function(r){return '<div><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join("");
+  var h="";for(var k=0;k<8;k++){var n=x.n-k;if(n<1)break;h+='<div class="ch" onclick="toast(\'فتح الفصل '+n+'\')"><div class="th">'+cover(x)+'</div><div><b>الفصل '+n+(k===0?'<span class="tag">جديد</span>':'')+'</b><small>'+(k+1)+' أسابيع مضت</small></div><span class="arr">‹</span></div>'}
+  $("chs").innerHTML=h;
+  tab("chs");favUI();go("detail");
+}
+function tab(t){
+  document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
+  document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id===t)});
+}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},1800)}
+function favUI(){var f=favs.indexOf(cur)>-1;$("addBtn").innerHTML=f?"✓ أُضيفت إلى قائمتي":"＋ إضافة إلى قائمتي";$("favBtn").style.color=f?"#ff4455":""}
+function toggleFav(){var k=favs.indexOf(cur);if(k>-1){favs.splice(k,1);toast("تمت الإزالة من قائمتي")}else{favs.push(cur);toast("تمت الإضافة إلى قائمتي")}favUI()}
+function renderFav(){$("favList").innerHTML=favs.length?favs.map(function(i){return li(D[i],i)}).join(""):'<div class="empty">قائمتك فارغة. افتح عملاً واضغط «إضافة إلى قائمتي».</div>'}
+function doSearch(v){
+  v=v.trim().toLowerCase();var r=$("results");
+  $("homeMain").style.display=v?"none":"block";r.style.display=v?"flex":"none";
+  if(!v)return;
+  var m=[];D.forEach(function(x,i){if((x.t+" "+x.e).toLowerCase().indexOf(v)>-1)m.push(li(x,i))});
+  r.innerHTML=m.length?m.join(""):'<div class="empty">لا توجد نتائج لـ «'+v.replace(/</g,"")+'»</div>';
+}
+function setHero(i){
+  heroIdx=i;var x=D[i];
+  $("hero").innerHTML=cover(x)+'<div class="tx"><h2>'+x.t+'</h2><p>'+x.tag+'</p></div><div class="go">›</div>';
+  $("dots").innerHTML=D.slice(0,4).map(function(_,k){return '<i class="'+(k===i?"on":"")+'"></i>'}).join("");
+}
+var cats=["الكل","أكشن","مغامرات","فانتازيا","دراما"];
+function renderLib(c){
+  $("cats").innerHTML=cats.map(function(x){return '<button class="chip" style="'+(x===c?"background:var(--red);border-color:var(--red)":"")+'" onclick="renderLib(\''+x+'\')">'+x+'</button>'}).join("");
+  $("libList").innerHTML=D.map(function(x,i){return(c==="الكل"||x.g.indexOf(c)>-1)?li(x,i):""}).join("");
+}
+$("popular").innerHTML=D.map(card).join("");
+$("latest").innerHTML=D.slice().reverse().map(function(x){return card(x,D.indexOf(x))}).join("");
+$("latest").innerHTML=D.map(function(x,i){return card(x,i)}).reverse().join("");
+renderLib("الكل");setHero(0);
+setInterval(function(){if($("home").classList.contains("on")&&$("results").style.display==="none")setHero((heroIdx+1)%4)},4500);
+go("splash");
+</script>
+</body>
+</html>
