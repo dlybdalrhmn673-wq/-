@@ -1,44 +1,362 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>BO REESHA ANIME</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BO REESHA ANIME | MANGA & ANIME WORLD</title>
+<meta name="description" content="BO REESHA ANIME: منصة الأنمي والمانجا العربية">
+<style>
+  :root{
+    --bg:#050505; --panel:#101010; --panel2:#171717; --line:#2a2a2a;
+    --red:#d10a16; --red2:#ff2636; --text:#f5f5f5; --muted:#a8a8a8;
+    --glow:0 0 22px rgba(209,10,22,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  body{min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#2a0709 0%,var(--bg) 50%)}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  img{max-width:100%}
+
+  /* ---------- Header ---------- */
+  .header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:10px 20px;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:2px solid #3a0d12;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+  .logo{display:flex;flex-direction:column;line-height:1;min-width:150px}
+  .logo strong{font-size:24px;font-style:italic;letter-spacing:.5px}
+  .logo strong span{color:var(--red2)}
+  .logo small{font-size:9px;letter-spacing:2px;color:var(--muted);direction:ltr;text-align:right}
+  .nav{display:flex;gap:4px;flex-wrap:wrap}
+  .nav a{padding:9px 13px;border-radius:9px;font-size:14px;color:#ddd;transition:.2s}
+  .nav a:hover{background:#1b1b1b;color:#fff}
+  .nav a.active{background:var(--red);color:#fff;box-shadow:var(--glow)}
+  .search{display:flex;flex:1;min-width:180px;max-width:340px;margin-right:auto}
+  .search input{flex:1;background:#0b0b0b;border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:9px 0 0 9px;outline:none;transition:.2s}
+  .search input:focus{border-color:var(--red)}
+  .search button{background:var(--red);border:none;color:#fff;padding:0 16px;border-radius:0 9px 9px 0;font-size:16px}
+  .bell{position:relative;background:none;border:none;color:var(--text);font-size:19px}
+  .bell b{position:absolute;top:-6px;right:-8px;background:var(--red);color:#fff;font-size:10px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .auth{display:flex;gap:8px}
+  .avatar{width:40px;height:40px;border-radius:50%;border:2px solid var(--red);box-shadow:var(--glow);
+    background:linear-gradient(135deg,#2aa35d,#0c3b22);display:flex;align-items:center;justify-content:center;font-weight:bold}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:240px 1fr 230px;gap:18px;padding:18px;max-width:1600px;margin:0 auto}
+  .side{display:flex;flex-direction:column;gap:16px}
+  .main{min-width:0;display:flex;flex-direction:column;gap:8px}
+  @media(max-width:1180px){.layout{grid-template-columns:1fr 1fr}.main{grid-column:1/-1;order:-1}}
+  @media(max-width:720px){.layout{grid-template-columns:1fr}}
+
+  .panel{background:linear-gradient(180deg,#181818,var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .panel h3{font-size:16px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px}
+  .panel.red{border-color:#5a0c12;box-shadow:var(--glow)}
+  .muted{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:12px}
+
+  /* Rank */
+  .rank{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1d1d1d;transition:.2s}
+  .rank:hover{padding-right:6px;background:rgba(209,10,22,.06)}
+  .thumb{width:44px;height:44px;border-radius:9px;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .rank .info{flex:1;font-size:13px}
+  .rank .info small{display:block;color:var(--red2);font-size:11px;margin-top:2px}
+  .rank .num{background:var(--red);color:#fff;width:23px;height:23px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:var(--glow)}
+
+  /* Categories */
+  .cat{display:flex;align-items:center;gap:10px;padding:10px 8px;font-size:14px;border-bottom:1px solid #1d1d1d;border-radius:8px;transition:.2s}
+  .cat:hover{background:var(--panel2);color:#fff;padding-right:12px}
+  .cat i{width:28px;height:28px;border-radius:8px;background:#1f0c0f;color:var(--red2);font-style:normal;display:flex;align-items:center;justify-content:center;font-size:14px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:9px;padding:11px 18px;font-size:14px;font-weight:bold;color:#fff;transition:.2s}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  .btn-red{background:linear-gradient(180deg,#e0121f,#a00a14);box-shadow:var(--glow)}
+  .btn-out{background:rgba(255,255,255,.03);border:1px solid #3a3a3a}
+  .btn-sm{padding:8px 14px;font-size:13px}
+  .block{width:100%;margin-top:9px}
+  .socials{display:flex;justify-content:center;gap:10px;margin-top:16px}
+  .socials span{width:34px;height:34px;border-radius:50%;background:#1f0c0f;display:flex;align-items:center;justify-content:center;font-size:13px;transition:.2s;cursor:pointer}
+  .socials span:hover{background:var(--red)}
+
+  /* Hero */
+  .hero{position:relative;height:360px;border-radius:16px;overflow:hidden;border:1px solid #5a0c12;box-shadow:var(--glow);isolation:isolate}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease,transform 1.2s ease;transform:scale(1.04);display:flex;align-items:center;justify-content:flex-end;padding:40px;background-size:cover}
+  .slide.on{opacity:1;transform:scale(1)}
+  .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.2) 60%,rgba(0,0,0,.1));z-index:-1}
+  .slide-box{max-width:500px;text-align:right}
+  .slide-box .tag{display:inline-block;background:var(--red);font-size:11px;padding:3px 10px;border-radius:6px;margin-bottom:10px;font-weight:bold}
+  .slide h1{font-size:44px;font-style:italic;text-shadow:0 4px 18px #000;line-height:1.1}
+  .slide h1 em{color:var(--red2);font-style:normal}
+  .slide p{color:#e6e6e6;margin:12px 0 18px;font-size:15px;text-shadow:0 2px 8px #000}
+  .slide .acts{display:flex;gap:10px;justify-content:flex-end}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:rgba(0,0,0,.5);border:1px solid #444;color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px}
+  .arrow:hover{background:var(--red)}
+  .arrow.l{left:14px}.arrow.r{right:14px}
+  .dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px}
+  .dots span{width:10px;height:10px;border-radius:50%;background:#555;cursor:pointer;transition:.3s}
+  .dots span.on{background:var(--red2);box-shadow:var(--glow);width:26px;border-radius:6px}
+
+  /* Sections */
+  .sec{margin-top:12px}
+  .sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .sec-head h2{font-size:20px;display:flex;align-items:center;gap:8px}
+  .sec-head h2 i{color:var(--red2);font-style:normal}
+  .more{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:7px;transition:.2s}
+  .more:hover{border-color:var(--red);color:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer;animation:rise .5s ease both}
+  .card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:var(--glow)}
+  .art{position:relative;height:210px;display:flex;align-items:flex-end;padding:12px;overflow:hidden}
+  .art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.18),transparent 55%);transition:.4s}
+  .card:hover .art::before{transform:scale(1.15)}
+  .art .name{position:relative;font-weight:bold;font-size:14px;text-shadow:0 2px 8px #000;line-height:1.3}
+  .badge{position:absolute;top:9px;font-size:11px;padding:3px 9px;border-radius:7px;color:#fff;font-weight:bold;z-index:2}
+  .b-new{right:9px;background:var(--red);box-shadow:var(--glow)}
+  .b-done{left:9px;background:#1b5e20}
+  .b-on{left:9px;background:#8e0d14}
+  .meta{display:flex;justify-content:space-between;padding:9px 11px 3px;font-size:12px;color:var(--muted)}
+  .star{color:#ffb020}
+  .genre{padding:0 11px 11px;font-size:11px;color:#777}
+
+  .wide{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+  .ep{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.25s;cursor:pointer;animation:rise .5s ease both}
+  .ep:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:var(--glow)}
+  .ep .art{height:150px}
+  .ep .t{padding:8px 10px;font-size:12px}
+  .ep .t small{display:block;color:var(--red2);margin-top:3px}
+
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* Promo */
+  .promo{text-align:center;background:radial-gradient(circle at 50% 0%,#4a0a10,#101010 70%)}
+  .promo p{color:#cfcfcf;font-size:13px;margin:12px 0}
+  .promo .ring{width:70px;height:70px;margin:6px auto 4px;border-radius:50%;border:2px solid var(--red2);box-shadow:var(--glow);display:flex;align-items:center;justify-content:center;font-size:28px}
+
+  .footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:10px}
+
+  @media(max-width:720px){
+    .hero{height:300px}.slide{padding:22px}.slide h1{font-size:30px}
+    .search{order:9;max-width:100%}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .logo{min-width:auto}
+  }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="logo" href="#/"><span class="logo-mark">BO</span><span>REESHA<small>ANIME</small></span></a>
-    <form id="search-form" class="search">
-      <input id="search-input" placeholder="ابحث عن أنمي أو مانجا..." autocomplete="off">
-      <button type="submit" aria-label="بحث">🔍</button>
-    </form>
-    <nav class="menu">
-      <a data-link href="#/">الرئيسية</a>
-      <a data-link href="#/anime">الأنمي</a>
-      <a data-link href="#/manga">المانجا</a>
-      <a data-link href="#/favorites">المفضلة</a>
-    </nav>
-    <div id="nav-user" class="user"></div>
-  </header>
 
-  <main id="app" class="wrap"><div class="loader">جارٍ التحميل...</div></main>
-
-  <footer class="foot">© BO REESHA ANIME</footer>
-
-  <nav class="tabbar">
-    <a data-link href="#/">الرئيسية</a>
-    <a data-link href="#/anime">الأنمي</a>
-    <a data-link href="#/manga">المانجا</a>
-    <a data-link href="#/favorites">المفضلة</a>
-    <a data-link href="#/profile">حسابي</a>
+<header class="header">
+  <div class="logo">
+    <strong>BO <span>REESHA</span></strong>
+    <small>MANGA &amp; ANIME WORLD</small>
+  </div>
+  <nav class="nav">
+    <a href="#" class="active">الرئيسية</a>
+    <a href="#">الأنمي</a>
+    <a href="#">المانجا</a>
+    <a href="#">المفضلة</a>
+    <a href="#">المجتمع</a>
+    <a href="#">المزيد</a>
   </nav>
+  <div class="search">
+    <input id="q" type="text" placeholder="ابحث عن أنمي أو مانجا...">
+    <button aria-label="بحث" onclick="search()">⌕</button>
+  </div>
+  <button class="bell" aria-label="الإشعارات">🔔<b>3</b></button>
+  <div class="auth">
+    <button class="btn btn-out btn-sm">دخول</button>
+    <button class="btn btn-red btn-sm">إنشاء حساب</button>
+  </div>
+</header>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+<div class="layout">
+
+  <!-- Left column: most viewed + join -->
+  <aside class="side">
+    <div class="panel">
+      <h3>🔥 الأكثر مشاهدة</h3>
+      <div id="top"></div>
+      <button class="btn btn-out block">عرض المزيد</button>
+    </div>
+    <div class="panel red">
+      <h3>انضم إلى المجتمع</h3>
+      <p class="muted">سجّل دخولك لحفظ مفضلتك ومتابعة آخر حلقاتك وفصولك</p>
+      <button class="btn btn-red block">تسجيل الدخول</button>
+      <button class="btn btn-out block">إنشاء حساب جديد</button>
+      <div class="socials"><span>▶</span><span>𝕏</span><span>✈</span><span>◎</span></div>
+    </div>
+  </aside>
+
+  <!-- Center -->
+  <main class="main">
+    <section class="hero" id="hero"></section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <a class="more" href="#">عرض الكل ←</a>
+        <h2><i>★</i> الأنميات المميزة</h2>
+      </div>
+      <div class="grid" id="featured"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <a class="more" href="#">عرض الكل ←</a>
+        <h2><i>▶</i> أحدث الحلقات</h2>
+      </div>
+      <div class="wide" id="episodes"></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <a class="more" href="#">عرض الكل ←</a>
+        <h2><i>▤</i> أحدث فصول المانجا</h2>
+      </div>
+      <div class="wide" id="manga"></div>
+    </section>
+  </main>
+
+  <!-- Right column: categories + promo -->
+  <aside class="side">
+    <div class="panel">
+      <h3>▦ التصنيفات</h3>
+      <div id="cats"></div>
+      <button class="btn btn-out block">عرض الكل</button>
+    </div>
+    <div class="panel promo">
+      <div class="ring">★</div>
+      <h3 style="border:none;justify-content:center;margin-bottom:4px">BO REESHA</h3>
+      <p>المزيد من الأنمي والمانجا بانتظارك</p>
+      <button class="btn btn-red block">اكتشف الآن</button>
+    </div>
+  </aside>
+
+</div>
+
+<footer class="footer">© BO REESHA ANIME · MANGA &amp; ANIME WORLD · جميع الحقوق محفوظة</footer>
+
+<script>
+/* ===== بيانات تجريبية: غيّرها أو اربطها بقاعدة بيانات لاحقاً ===== */
+const SLIDES = [
+  { tag:"جديد", title:"My Hero", accent:"Academia", sub:"حلم كبير .. قوة أعظم .. بطل حقيقي", from:"#0d1f1a", to:"#2e7d32" },
+  { tag:"مميز", title:"عالم الأنمي", accent:"والمانجا", sub:"اكتشف، تابع، واستمتع بأفضل تجربة أنمي ومانجا", from:"#2a0709", to:"#9a0d18" },
+  { tag:"مستمر", title:"Solo", accent:"Leveling", sub:"من أضعف الصيادين إلى الأقوى في العالم", from:"#0c1743", to:"#3949ab" }
+];
+const TOP = [
+  { t:"One Piece", v:"12.5M", a:"#c0392b", b:"#f39c12" },
+  { t:"Jujutsu Kaisen", v:"10.8M", a:"#1a237e", b:"#6a1b9a" },
+  { t:"Demon Slayer", v:"9.7M", a:"#1b5e20", b:"#c62828" },
+  { t:"Naruto Shippuden", v:"8.9M", a:"#e65100", b:"#ffb300" },
+  { t:"Attack on Titan", v:"7.4M", a:"#3e2723", b:"#8d6e63" }
+];
+const CATS = [
+  ["أكشن","⚔"],["مغامرات","⚓"],["خيال","✦"],["رومانسية","♥"],["كوميديا","☺"],
+  ["دراما","▣"],["رعب","☠"],["شونين","⚡"],["مدرسي","✎"],["رياضي","⚽"],["غموض","?"]
+];
+const FEATURED = [
+  { t:"Fullmetal Alchemist", g:"مغامرات، أكشن", r:9.4, n:64, s:"مكتمل", nw:1, a:"#7a1f1f", b:"#c9a227" },
+  { t:"Demon Slayer", g:"أكشن، خيال", r:9.1, n:12, s:"مستمر", nw:1, a:"#1b5e20", b:"#c62828" },
+  { t:"Jujutsu Kaisen", g:"أكشن، خيال", r:9.2, n:24, s:"مستمر", nw:1, a:"#1a237e", b:"#6a1b9a" },
+  { t:"One Piece", g:"مغامرات، أكشن", r:9.3, n:1089, s:"مستمر", nw:0, a:"#c0392b", b:"#f39c12" },
+  { t:"Attack on Titan", g:"أكشن، دراما", r:9.2, n:87, s:"مكتمل", nw:0, a:"#3e2723", b:"#8d6e63" },
+  { t:"Naruto Shippuden", g:"أكشن، مغامرات", r:8.9, n:128, s:"مستمر", nw:0, a:"#e65100", b:"#ffb300" },
+  { t:"My Hero Academia", g:"أكشن، خيال", r:8.8, n:139, s:"مستمر", nw:0, a:"#1b3a2f", b:"#2e7d32" }
+];
+const EPISODES = [
+  { t:"One Piece", n:1102, a:"#c0392b", b:"#8e1b1b" },
+  { t:"Solo Leveling", n:200, a:"#0d1b4b", b:"#3949ab" },
+  { t:"Tower of God", n:650, a:"#263238", b:"#607d8b" },
+  { t:"The Beginning After the End", n:180, a:"#4a148c", b:"#ad1457" },
+  { t:"Kimetsu no Yaiba", n:206, a:"#1b5e20", b:"#c62828" },
+  { t:"Jujutsu Kaisen", n:236, a:"#1a237e", b:"#6a1b9a" }
+];
+const MANGA = [
+  { t:"Blue Lock", n:286, a:"#1565c0", b:"#0d47a1" },
+  { t:"Chainsaw Man", n:184, a:"#8d1b1b", b:"#ff6f00" },
+  { t:"Berserk", n:374, a:"#263238", b:"#5d4037" },
+  { t:"Tokyo Revengers", n:315, a:"#37474f", b:"#b71c1c" },
+  { t:"Dandadan", n:169, a:"#880e4f", b:"#ff7043" },
+  { t:"Haikyuu!!", n:402, a:"#e65100", b:"#1565c0" }
+];
+
+const g = (a,b)=>`linear-gradient(160deg,${a},${b})`;
+const $ = id=>document.getElementById(id);
+
+/* Hero */
+$("hero").innerHTML = SLIDES.map((s,i)=>`
+  <div class="slide ${i===0?'on':''}" style="background:${g(s.from,s.to)}">
+    <div class="slide-box">
+      <span class="tag">${s.tag}</span>
+      <h1>${s.title} <em>${s.accent}</em></h1>
+      <p>${s.sub}</p>
+      <div class="acts">
+        <button class="btn btn-out">تفاصيل</button>
+        <button class="btn btn-red">▶ مشاهدة الآن</button>
+      </div>
+    </div>
+  </div>`).join("") +
+  `<button class="arrow l" onclick="step(-1)">‹</button>
+   <button class="arrow r" onclick="step(1)">›</button>
+   <div class="dots">${SLIDES.map((_,i)=>`<span data-i="${i}" class="${i===0?'on':''}"></span>`).join("")}</div>`;
+
+let cur=0, timer;
+function show(i){
+  cur=(i+SLIDES.length)%SLIDES.length;
+  document.querySelectorAll("#hero .slide").forEach((el,k)=>el.classList.toggle("on",k===cur));
+  document.querySelectorAll("#hero .dots span").forEach((el,k)=>el.classList.toggle("on",k===cur));
+}
+function step(d){ show(cur+d); restart(); }
+function restart(){ clearInterval(timer); timer=setInterval(()=>show(cur+1),6000); }
+document.querySelector("#hero .dots").addEventListener("click",e=>{
+  if(e.target.dataset.i!==undefined){ show(+e.target.dataset.i); restart(); }
+});
+restart();
+
+/* Left: top viewed */
+$("top").innerHTML = TOP.map((t,i)=>`
+  <div class="rank">
+    <div class="thumb" style="background:${g(t.a,t.b)}"></div>
+    <div class="info">${t.t}<small>${t.v} مشاهدة</small></div>
+    <span class="num">${i+1}</span>
+  </div>`).join("");
+
+/* Right: categories */
+$("cats").innerHTML = CATS.map(([n,i])=>`<a href="#" class="cat"><i>${i}</i>${n}</a>`).join("");
+
+/* Featured anime */
+$("featured").innerHTML = FEATURED.map((f,i)=>`
+  <div class="card" style="animation-delay:${i*60}ms">
+    <div class="art" style="background:${g(f.a,f.b)}">
+      ${f.nw?'<span class="badge b-new">جديد</span>':''}
+      <span class="badge ${f.s==='مكتمل'?'b-done':'b-on'}">${f.s}</span>
+      <div class="name">${f.t}</div>
+    </div>
+    <div class="meta"><span class="star">★ ${f.r}</span><span>${f.n} حلقة</span></div>
+    <div class="genre">${f.g}</div>
+  </div>`).join("");
+
+/* Latest episodes */
+$("episodes").innerHTML = EPISODES.map((e,i)=>`
+  <div class="ep" style="animation-delay:${i*60}ms">
+    <div class="art" style="background:${g(e.a,e.b)}">
+      <span class="badge b-new">جديد</span>
+      <div class="name">${e.t}</div>
+    </div>
+    <div class="t">الحلقة ${e.n}</div>
+  </div>`).join("");
+
+/* Latest manga */
+$("manga").innerHTML = MANGA.map((m,i)=>`
+  <div class="ep" style="animation-delay:${i*60}ms">
+    <div class="art" style="background:${g(m.a,m.b)}">
+      <span class="badge b-new">جديد</span>
+      <div class="name">${m.t}</div>
+    </div>
+    <div class="t">الفصل ${m.n}</div>
+  </div>`).join("");
+
+function search(){
+  const q=$("q").value.trim();
+  if(q) alert("نتائج البحث عن: "+q+"\n(يتربط بالبيانات في المرحلة الجاية)");
+}
+$("q").addEventListener("keydown",e=>{ if(e.key==="Enter") search(); });
+</script>
 </body>
 </html>
