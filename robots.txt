@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dlybdalrhmn673-wq.github.io/-/sitemap.xml
